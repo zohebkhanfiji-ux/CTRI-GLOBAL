@@ -1,0 +1,159 @@
+name: CRC corporate 15-minute readiness worker
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/crc-15-minute-readiness.yml']
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+  statuses: read
+concurrency:
+  group: crc-corporate-readiness
+  cancel-in-progress: false
+jobs:
+  readiness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CRC_INDEXING_APPROVED: ${{ vars.CRC_PUBLIC_INDEXING_APPROVED }}
+    steps:
+      - name: Read-only production and engineering evidence
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures as cf
+          import datetime as dt
+          import html.parser
+          import json
+          import os
+          import re
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          import xml.etree.ElementTree as ET
+
+          SITE = 'https://www.ctricorp.com'
+          REPO = os.environ['GITHUB_REPOSITORY']
+          rows = []
+          def add(check, state, detail):
+              rows.append((check, state, str(detail)))
+          def probe(url, headers=None):
+              request = urllib.request.Request(url, headers=headers or {'User-Agent': 'CRC-Readiness/1.0'})
+              try:
+                  with urllib.request.urlopen(request, timeout=10) as response:
+                      return response.status, response.geturl(), response.headers, response.read(4_000_000)
+              except urllib.error.HTTPError as response:
+                  return response.code, response.geturl(), response.headers, b''
+          class Meta(html.parser.HTMLParser):
+              def __init__(self, body):
+                  super().__init__()
+                  self.canonical = None
+                  self.robots = ''
+                  self.og = None
+                  self.headings = []
+                  self.in_h3 = False
+                  self.heading = ''
+                  self.feed(body.decode('utf-8', errors='replace'))
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == 'link' and 'canonical' in a.get('rel','').split(): self.canonical = a.get('href')
+                  if tag == 'meta' and a.get('name','').lower() == 'robots': self.robots = a.get('content','')
+                  if tag == 'meta' and a.get('property') == 'og:url': self.og = a.get('content')
+                  if tag == 'h3': self.in_h3 = True; self.heading = ''
+              def handle_data(self, data):
+                  if self.in_h3: self.heading += data
+              def handle_endtag(self, tag):
+                  if tag == 'h3' and self.in_h3: self.headings.append(self.heading.strip()); self.in_h3 = False
+          divisions = {
+              'ctri-global':'CTRI Global','ad-astra':'Ad Astra','energy-america':'Energy America',
+              'ea-volt':'EA-VOLT','centauri-labs':'Centauri Labs','centauri-bio-science':'Centauri Bio Science',
+              'mutual-moon':'Mutual Moon','crc-escrow':'CRC Escrow','crc-gaming':'CRC Gaming'
+          }
+          paths = ['/','/divisions','/solutions','/contact'] + ['/explore/'+slug for slug in divisions]
+          approved = os.getenv('CRC_INDEXING_APPROVED','').lower() == 'true'
+          def check_page(path):
+              try:
+                  status, final, headers, body = probe(SITE+path)
+                  if status != 200: return (path, 'FAIL', f'HTTP {status}')
+                  if urllib.parse.urlparse(final).hostname != 'www.ctricorp.com':
+                      return (path,'FAIL','Unexpected destination host')
+                  page = Meta(body)
+                  expected = (SITE+path).rstrip('/')
+                  failures = []
+                  if (page.canonical or '').rstrip('/') != expected: failures.append('canonical')
+                  if (page.og or '').rstrip('/') != expected: failures.append('Open Graph URL')
+                  noindex = 'noindex' in page.robots.lower() and 'noindex' in headers.get('X-Robots-Tag','').lower()
+                  if not approved and not noindex: failures.append('release indexing hold')
+                  if approved and ('noindex' in page.robots.lower() or 'noindex' in headers.get('X-Robots-Tag','').lower()): failures.append('indexing remains blocked')
+                  if path == '/divisions':
+                      missing = set(divisions.values()) - set(page.headings)
+                      if missing: failures.append('missing divisions: '+', '.join(sorted(missing)))
+                  return (path,'FAIL' if failures else 'PASS', '; '.join(failures) if failures else 'HTTPS / identity / release controls')
+              except Exception as exc: return (path,'FAIL',type(exc).__name__)
+          with cf.ThreadPoolExecutor(max_workers=4) as pool:
+              rows.extend(pool.map(check_page, paths))
+          for label, url in [('Apex redirect','https://ctricorp.com/'),('Legacy continuity','https://www.ctriglobal.com/')]:
+              try:
+                  status, final, _, _ = probe(url)
+                  valid = status == 200 and (label != 'Apex redirect' or urllib.parse.urlparse(final).hostname == 'www.ctricorp.com')
+                  add(label,'PASS' if valid else 'FAIL',f'HTTP {status}; final host {urllib.parse.urlparse(final).hostname}')
+              except Exception as exc: add(label,'FAIL',type(exc).__name__)
+          try:
+              status, _, _, body = probe(SITE+'/sitemap.xml')
+              urls = [node.text or '' for node in ET.fromstring(body).iter() if node.tag.split('}')[-1] == 'loc']
+              hosts_ok = all(urllib.parse.urlparse(url).hostname == 'www.ctricorp.com' and urllib.parse.urlparse(url).scheme == 'https' for url in urls)
+              required = {(SITE+p).rstrip('/') for p in paths}
+              valid = status == 200 and hosts_ok and required.issubset({url.rstrip('/') for url in urls}) and len(urls)==len(set(urls))
+              add('Sitemap','PASS' if valid else 'FAIL',f'{len(urls)} URLs; canonical host and route coverage')
+          except Exception as exc: add('Sitemap','FAIL',type(exc).__name__)
+          try:
+              status, _, _, body = probe(SITE+'/robots.txt')
+              closed = bool(re.search(r'^\s*Disallow:\s*/\s*$',body.decode('utf-8',errors='replace'),re.M))
+              add('Robots release control','PASS' if status==200 and closed!=approved else 'FAIL','Indexing hold' if closed else 'Indexing permitted by robots')
+          except Exception as exc: add('Robots release control','FAIL',type(exc).__name__)
+          try:
+              status, _, _, _ = probe(SITE+'/api/inquiry')
+              add('Customer intake safety','PASS' if status==503 else 'FAIL',f'GET HTTP {status}; no submission attempted; expected hold until separate authorization')
+          except Exception as exc: add('Customer intake safety','FAIL',type(exc).__name__)
+          try:
+              status, _, _, _ = probe(SITE+'/portal.html')
+              add('Internal portal separation','PASS' if status in (401,403,404) else 'REVIEW',f'Corporate hostname portal route HTTP {status}; verify no private exposure')
+          except Exception as exc: add('Internal portal separation','REVIEW',type(exc).__name__)
+          def api(path):
+              status, _, _, body = probe('https://api.github.com/repos/'+REPO+path,{
+                  'Authorization':'Bearer '+os.environ['GH_TOKEN'],
+                  'Accept':'application/vnd.github+json','User-Agent':'CRC-Readiness/1.0',
+                  'X-GitHub-Api-Version':'2022-11-28'})
+              if status!=200: raise RuntimeError('GitHub HTTP '+str(status))
+              return json.loads(body)
+          try:
+              pr = api('/pulls/10')
+              add('CRC-WEB-001 PR #10','PASS' if pr.get('merged') else 'REVIEW','Merged' if pr.get('merged') else 'Not merged')
+              head = api('/commits/main')['sha']
+              add('Default branch source','INFO',head)
+              runs = api('/actions/workflows/quality-gate.yml/runs?branch=main&per_page=10').get('workflow_runs',[])
+              matched = next((run for run in runs if run.get('head_sha')==head),None)
+              if matched:
+                  result = matched.get('conclusion') or matched.get('status')
+                  add('Quality gate for exact main SHA','PASS' if result=='success' else 'FAIL' if result in ('failure','timed_out','action_required') else 'REVIEW',result)
+              else: add('Quality gate for exact main SHA','REVIEW','No exact-SHA run visible')
+              statuses = api('/commits/'+head+'/status').get('statuses',[])
+              match = next((s for s in statuses if (s.get('target_url') or '').startswith('https://vercel.com/crc-corp/ctri-global/')),None)
+              if match: add('Correct Vercel project check','PASS' if match['state']=='success' else 'FAIL' if match['state'] in ('failure','error') else 'REVIEW',match['state'])
+              else: add('Correct Vercel project check','REVIEW','No project-specific commit status; aggregate Vercel checks are not sufficient')
+          except Exception as exc: add('Engineering evidence','REVIEW',type(exc).__name__)
+          add('Independent verification / CEO authorization','REVIEW','Not inferred from CI or HTTP success; validate in CRC governance')
+          add('Email / CRM / visual QA','REVIEW','Separate provider and user-experience acceptance still required')
+          summary = ['# CRC corporate readiness evidence', '', 'UTC: '+dt.datetime.now(dt.timezone.utc).isoformat(), '', '| Check | Status | Evidence |','|---|---|---|']
+          for name,state,detail in rows:
+              summary.append('| '+name+' | '+state+' | '+detail.replace('|','/').replace('\n',' ')+' |')
+              print(state,name,detail)
+          summary += ['', 'Read-only: no code changes, deploys, email, CRM writes, or customer actions. Repeated failures retain the same check names; no issues/comments are created by this worker.']
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as file: file.write('\n'.join(summary)+'\n')
+          if any(state=='FAIL' for _,state,_ in rows): raise SystemExit(1)
+          PY
