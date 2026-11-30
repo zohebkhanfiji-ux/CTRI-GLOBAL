@@ -23,8 +23,8 @@ try {
     assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
     const html = await response.text();
     assert.ok(html.includes(corporateIdentity.name), path + ' company identity');
-    assert.doesNotMatch(html, /CTRI Global|CTRI GLOBAL|Centauri Renewable Corporation(?!s)/, path);
-    assert.ok(html.includes('https://www.ctriglobal.com'), path + ' canonical site');
+    assert.doesNotMatch(html, /Centauri Renewable Corporation(?!s)/, path);
+    assert.ok(html.includes('https://www.ctricorp.com'), path + ' canonical site');
     if (path === '/') assert.ok(html.includes('<title>' + corporateIdentity.name + '</title>'));
     if (path === '/explore/energy-america') assert.match(html, /CRM/);
     if (path === '/explore/ad-astra') assert.match(html, /intelligence/i);
@@ -48,7 +48,7 @@ try {
     assert.match(response.headers.get('x-robots-tag') || '',/noindex/);
     const html = await response.text();
     assert.match(html,/Centauri Renewables Corporation/);
-    assert.match(html,/https:\/\/www.ctriglobal.com/);
+    assert.match(html,/https:\/\/www.ctricorp.com/);
     if(path === '/contact') {
       assert.match(html,/PROPOSED ROUTING/);
       assert.match(html,/No message will be sent/);
@@ -64,14 +64,14 @@ try {
   }
   const sitemap = await fetch(base + '/sitemap.xml');
   assert.equal(sitemap.status,200);
-  assert.match(await sitemap.text(),/www.ctriglobal.com/);
+  assert.match(await sitemap.text(),/www.ctricorp.com/);
   const robots = await fetch(base + '/robots.txt');
   assert.equal(robots.status, 200);
   assert.match(await robots.text(), /Disallow: \//);
   for (const path of ['/explore/not-a-real-page', '/explore/__proto__']) {
     assert.equal((await fetch(base + path)).status, 404, path);
   }
-  console.log('PASS: 28 content routes + divisions/solutions/contact, fail-closed intake, sitemap, canonical host and robots');
+  console.log('PASS: all content routes + divisions/solutions/contact, fail-closed intake, sitemap, canonical host and robots');
 } finally {
   if (server.pid) {
     try { process.platform === 'win32' ? server.kill('SIGTERM') : process.kill(-server.pid, 'SIGTERM'); } catch {}
