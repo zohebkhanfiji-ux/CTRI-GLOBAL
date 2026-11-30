@@ -148,6 +148,30 @@ jobs:
               else: add('Correct Vercel project check','REVIEW','No project-specific commit status; aggregate Vercel checks are not sufficient')
           except Exception as exc: add('Engineering evidence','REVIEW',type(exc).__name__)
           add('Independent verification / CEO authorization','REVIEW','Not inferred from CI or HTTP success; validate in CRC governance')
+          # Public DNS only; no mail is sent and no provider configuration is changed.
+          def dns_answers(name, record_type, expected_type):
+              url = 'https://dns.google/resolve?' + urllib.parse.urlencode({'name':name,'type':record_type})
+              status, _, _, body = probe(url)
+              if status != 200: raise RuntimeError('DNS HTTP '+str(status))
+              result = json.loads(body)
+              if result.get('Status') not in (0,3): raise RuntimeError('DNS status '+str(result.get('Status')))
+              return [str(a.get('data','')).strip('"') for a in result.get('Answer',[]) if a.get('type') == expected_type]
+          try:
+              mx = dns_answers('ctricorp.com','MX',15)
+              mx_hosts = [entry.split()[-1].rstrip('.').lower() for entry in mx if entry.split()]
+              google_mx = any(host == 'smtp.google.com' or host.endswith('.aspmx.l.google.com') or host == 'aspmx.l.google.com' for host in mx_hosts)
+              add('CTRICorp mail routing','PASS' if google_mx else 'REVIEW','Google MX present; actual mailbox delivery still requires proof' if google_mx else 'Google MX not detected; existing mail routing preserved')
+              spf = [x for x in dns_answers('ctricorp.com','TXT',16) if x.lower().startswith('v=spf1')]
+              google_spf = len(spf)==1 and 'include:_spf.google.com' in spf[0].lower()
+              add('CTRICorp SPF','PASS' if google_spf else 'REVIEW','Single Google-authorizing SPF detected' if google_spf else 'Google-authorizing SPF not verified; do not overwrite existing senders')
+              dmarc = [x for x in dns_answers('_dmarc.ctricorp.com','TXT',16) if x.lower().startswith('v=dmarc1')]
+              valid_dmarc = len(dmarc)==1 and bool(re.search(r'(?:^|;)\s*p\s*=\s*(?:none|quarantine|reject)\s*(?:;|$)',dmarc[0],re.I))
+              add('CTRICorp DMARC','PASS' if valid_dmarc else 'REVIEW','DMARC policy present; alignment and reporting still require verification' if valid_dmarc else 'DMARC policy not verified')
+              dkim = dns_answers('google._domainkey.ctricorp.com','TXT',16)
+              key_present = any(re.search(r'(?:^|;)\s*p\s*=\s*[^;\s]',key) for key in dkim)
+              add('CTRICorp Google DKIM selector','PASS' if key_present else 'REVIEW','Public key at default selector; actual signing not verified' if key_present else 'Default selector key not detected; check provider-assigned selector')
+          except Exception as exc: add('CTRICorp email DNS evidence','REVIEW',type(exc).__name__)
+          add('Executive mailbox and delivery','REVIEW','Admin-confirmed alias, provider DKIM signing and inbound/outbound delivery proof required')
           add('Email / CRM / visual QA','REVIEW','Separate provider and user-experience acceptance still required')
           summary = ['# CRC corporate readiness evidence', '', 'UTC: '+dt.datetime.now(dt.timezone.utc).isoformat(), '', '| Check | Status | Evidence |','|---|---|---|']
           for name,state,detail in rows:
