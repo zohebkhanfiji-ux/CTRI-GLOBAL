@@ -36,6 +36,6 @@ export default function ContactJourneyExplorer() {
       <p>{result.reason === 'ISOLATED_MEMBER_SUPPORT_REQUIRED' ? 'Sensitive member support belongs in the dedicated Mutual Moon member-protection system, not the corporate sales CRM.' : 'A governed division-specific customer-service and CRM handoff is planned, subject to mailbox and provider acceptance.'}</p>
       <p className="contact-flow-caution">No message will be sent. No customer record will be created.</p>
     </div>
-    <p className="muted-copy">The proposed new corporate domain <strong>{corporateGateway.proposedHost}</strong> is not yet active. Existing contact channels remain unchanged until corporate ownership, security and delivery tests are verified.</p>
+    <p className="muted-copy">The corporate website is active at <strong>{corporateGateway.existingCanonicalHost}</strong>. New corporate mailboxes and inquiry dispatch remain inactive until security, delivery and release tests are accepted. Existing contact channels remain unchanged.</p>
   </div>;
 }
