@@ -4,6 +4,8 @@ import ContactJourneyExplorer from '../../components/contact-journey-explorer';
 
 export const metadata = {
   title: 'Corporate inquiries | ' + corporateIdentity.name,
+  alternates: { canonical: '/contact' },
+  openGraph: { url: corporateIdentity.siteUrl + '/contact', title: 'Corporate inquiries | ' + corporateIdentity.name },
   description: 'Explore the intended contact routing for CRC corporate, energy, enterprise intelligence and community divisions.',
   robots: { index: false, follow: false },
 };
