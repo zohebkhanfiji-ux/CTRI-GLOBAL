@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { corporateIdentity } from '../../lib/corporate-identity.mjs';
-import { crcLaunchBoundary, divisionOperatingChains } from '../../lib/division-operating-chains.mjs';
+import { crcLaunchBoundary } from '../../lib/division-operating-chains.mjs';
 import { publicEnterprisePortfolio } from '../../lib/public-enterprise-portfolio.mjs';
 
 export const metadata = {
