@@ -3,6 +3,8 @@ import { corporateIdentity, productReleaseNotice } from '../../lib/corporate-ide
 
 export const metadata = {
   title: 'Solutions | ' + corporateIdentity.name,
+  alternates: { canonical: '/solutions' },
+  openGraph: { url: corporateIdentity.siteUrl + '/solutions', title: 'Solutions | ' + corporateIdentity.name },
   description: 'Corporate overview of advanced energy systems, enterprise intelligence and research-led engineering across the Centauri Renewables portfolio.',
   robots: { index: false, follow: false },
 };
