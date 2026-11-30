@@ -6,7 +6,7 @@ import { GET, POST } from '../app/api/inquiry/route.js';
 
 test('source maps four governed sender domains without provisioning mailboxes', () => {
   assert.equal(corporateGateway.parent,'Centauri Renewables Corporation');
-  assert.equal(corporateGateway.existingCanonicalHost,'www.ctriglobal.com');
+  assert.equal(corporateGateway.existingCanonicalHost,'www.ctricorp.com');
   assert.equal(corporateGateway.proposedHost,'ctricorp.com');
   assert.deepEqual(emailOperations.map(p => p.divisionId), ['corporate','energy-america','ad-astra','mutual-moon']);
   assert.deepEqual(emailOperations.map(p => p.domain), ['ctricorp.com','eavolt.com','adastra.global','mutualmoon.com']);
