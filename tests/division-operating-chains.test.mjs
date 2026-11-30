@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { crcLaunchBoundary, divisionOperatingChains, getDivisionChain, previewLeadRoute } from '../lib/division-operating-chains.mjs';
 import { pages, groups } from '../app/site-data.js';
 
-test('CTRICorp is a proposed domain, not the active canonical host', () => {
+test('CTRICorp is the designated canonical host with separate operational release gates', () => {
   assert.equal(crcLaunchBoundary.proposedCorporateHost, 'ctricorp.com');
-  assert.equal(crcLaunchBoundary.presentCanonicalHost, 'www.ctriglobal.com');
+  assert.equal(crcLaunchBoundary.presentCanonicalHost, 'www.ctricorp.com');
   for (const gate of ['corporateDomainOwnershipVerified','trademarkClearanceRecorded','publicIndexingApproved','crmDispatchEnabled','emailSendingEnabled','googleWorkspaceMigrationApproved','productionPromotionApproved']) {
     assert.equal(crcLaunchBoundary[gate], false, gate);
   }
@@ -22,7 +22,7 @@ test('division registry covers three independently controlled chains', () => {
     assert.ok(d.proposedMailboxes.every(address => address.endsWith('@' + d.website)));
     assert.ok(Object.hasOwn(pages, d.id));
   }
-  assert.ok(groups.some(g => g.label === 'Divisions' && g.items.length === 3));
+  assert.ok(groups.some(g => g.label === 'Divisions' && g.items.length === 8));
   assert.equal(getDivisionChain('__proto__'), null);
 });
 test('routing is fail-closed and cannot send customer or marketing data', () => {
