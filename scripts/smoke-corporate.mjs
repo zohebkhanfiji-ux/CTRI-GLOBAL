@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process';
 import assert from 'node:assert/strict';
 import { pages } from '../app/site-data.js';
 import { corporateIdentity } from '../lib/corporate-identity.mjs';
+import { corporateGfx } from '../lib/corporate-gfx-contract.mjs';
 
 const server = spawn(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['run', 'start', '--', '--hostname', '127.0.0.1', '--port', '3100'], { stdio: 'inherit', detached: process.platform !== 'win32' });
 const base = 'http://127.0.0.1:3100';
@@ -27,9 +28,10 @@ try {
     assert.ok(html.includes('https://www.ctricorp.com'), path + ' canonical site');
     if (path === '/') {
       assert.ok(html.includes('<title>' + corporateIdentity.name + '</title>'));
-      assert.match(html,/CRC-GFX-2026-12-06-R1/);
+      assert.ok(html.includes(corporateGfx.revision),'exact GFX revision');
       assert.match(html,/\/brand\/centauri-primary\.svg/);
       assert.match(html,/From Earth to the stars/);
+      assert.match(html,/Research (?:&amp;|&) development/);
     }
     if (path === '/explore/energy-america') assert.match(html, /CRM/);
     if (path === '/explore/ad-astra') assert.match(html, /intelligence/i);
@@ -52,7 +54,7 @@ try {
   assert.equal(logo.status,200);
   assert.match(logo.headers.get('content-type') || '', /image\/svg\+xml/);
   const { createHash } = await import('node:crypto');
-  assert.equal(createHash('sha256').update(Buffer.from(await logo.arrayBuffer())).digest('hex'),'7d83fab386a97470dd78afe31c3371245e909ec9ed2d7b07d8bc4aba9df9c00d');
+  assert.equal(createHash('sha256').update(Buffer.from(await logo.arrayBuffer())).digest('hex'),corporateGfx.masterLogoSha256);
   for (const path of ['/solutions','/contact']) {
     const response = await fetch(base + path,{signal:AbortSignal.timeout(10000)});
     assert.equal(response.status,200,path);

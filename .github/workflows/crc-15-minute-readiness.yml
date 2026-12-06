@@ -144,8 +144,12 @@ jobs:
                   status, final, headers, body = probe(SITE+'/brand/centauri-primary.svg')
                   valid = status == 200 and urllib.parse.urlparse(final).hostname == 'www.ctricorp.com' and hashlib.sha256(body).digest() == hashlib.sha256(expected_logo).digest()
                   add('Master logo exact source bytes','PASS' if valid else 'FAIL','Production SVG SHA-256 must match exact default-branch source')
+                  contract = api('/contents/lib/corporate-gfx-contract.mjs?ref='+head)
+                  source_text = base64.b64decode(contract['content']).decode('utf-8')
+                  revision = re.search(r"revision: '([A-Za-z0-9-]+)'", source_text)
+                  if not revision: raise ValueError('GFX revision missing')
                   status, _, _, body = probe(SITE+'/')
-                  valid = status == 200 and b'/brand/centauri-primary.svg' in body and b'CRC-GFX-2026-12-06-R1' in body
+                  valid = status == 200 and b'/brand/centauri-primary.svg' in body and revision.group(1).encode('ascii') in body
                   add('Corporate GFX release marker','PASS' if valid else 'FAIL','Homepage master-logo and GFX revision are deployed')
               except Exception as exc: add('Corporate GFX evidence','FAIL',type(exc).__name__)
               runs = api('/actions/workflows/quality-gate.yml/runs?branch=main&per_page=10').get('workflow_runs',[])

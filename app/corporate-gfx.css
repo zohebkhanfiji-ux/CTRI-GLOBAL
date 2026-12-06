@@ -81,3 +81,21 @@ h1 em,h2 em {font-family:inherit;font-style:normal;font-weight:inherit}
 @media(prefers-reduced-motion:reduce) {
   .crc-journey *, .crc-enterprise-coverage * {animation:none!important;transition:none!important}
 }
+
+/* R2: institutional navigation, narrow-screen integrity and legible visual disclosure. */
+.hero-actions .button {gap:16px;max-width:100%;white-space:normal}
+.hero-actions .text-link {gap:12px}
+.hero-bottom {font-size:11px;line-height:1.4}
+.hero-visual-note {background:#07172b;color:#fff;line-height:1.4}
+.site-header .nav-panel a:focus-visible {outline:3px solid var(--crc-blue);outline-offset:2px}
+@media(min-width:1051px) and (max-width:1250px) {
+  .site-header .header-inner {gap:14px;width:calc(100% - 40px)}
+  .site-header .crc-master-logo {width:178px}
+  .site-header .nav-top-link {padding-inline:6px}
+  .site-header .nav-trigger {padding-inline:5px}
+}
+@media(max-width:720px) {
+  .hero-visual-note {bottom:64px;left:24px;right:auto}
+  .hero-bottom {background:#07172b;padding:6px 8px;left:24px;right:24px;bottom:12px}
+  .hero-actions .text-link {max-width:100%;white-space:normal}
+}
