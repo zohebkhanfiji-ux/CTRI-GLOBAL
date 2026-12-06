@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { corporateIdentity } from '../../lib/corporate-identity.mjs';
 import { crcLaunchBoundary } from '../../lib/division-operating-chains.mjs';
 import { publicEnterprisePortfolio } from '../../lib/public-enterprise-portfolio.mjs';
+import EnterpriseCoverage from '../../components/enterprise-coverage';
 
 export const metadata = {
   title: 'Our divisions | ' + corporateIdentity.name,
@@ -42,6 +43,7 @@ export default function DivisionsPage() {
         </article>)}
       </div>
     </section>
+    <EnterpriseCoverage />
     <section className="division-boundary">
       <div className="shell">
         <p className="eyebrow light">CONTROLLED RELEASE</p>
