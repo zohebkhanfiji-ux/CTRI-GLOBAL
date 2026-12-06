@@ -22,3 +22,23 @@ Status: engineering candidate only. Public accessibility, engineering checks, in
 Keep the active production build and rollback available. Build and test candidate; record independent evidence in the governing CRC system. Promote only after required release controls and exact-candidate authorization. Verify domain, all public routes and logo bytes after release; keep protected systems segregated. Do not infer service activation or an independent commissioning pass from CI, deployment readiness or this document.
 
 No secrets, customer data, internal control-plane configuration or proprietary fonts are committed here. A standalone read-only monitor does not implement autonomous remediation; the governed authenticated execution and independent receipt mechanism remain separate dependencies.
+
+## R2 corrective assignment — CRC-WEB-001/GFX-04
+Assigned engineering function: corporate GFX engineering, with release verification independent of implementation. Objective: institutional public presentation, including technical and corporate stakeholder review. This is a persistent source assignment, not proof of runtime worker commissioning.
+
+Evidence: PR #11 was merged as 9b175501c03fe97fadf49baa07090f85547a741b; production alias subsequently resolved to that commit, but quality run 47707452113 failed the asset checksum and readiness run 47707452106 probed before deployment readiness. The committed SVG had two incorrect decimal coordinates in the C path (484.4419 instead of 484.4429). The original source PDF SHA-256 remains 5531e3cfd5f26026f4165f0bb31e57fa8f8300cf069a4eab1030115d8968fa1e. All nine path fingerprints are derived from page 2, with the original intended complete SVG checksum unchanged.
+
+R2 candidate: restore source coordinates; pin nine path fingerprints; add direct R&D navigation and directory/inquiry destinations; improve narrow-desktop header and mobile disclosure; keep the existing scheduled verification and derive the expected release revision from exact source instead of a hard-coded previous revision. Preserve existing release and data-access controls.
+
+| Priority | Persistent acceptance requirement | Status at assignment |
+| --- | --- | --- |
+| P0 | Exact source-logo hash and nine original path fingerprints; all unit/build/HTTP checks pass | Candidate correction, CI pending |
+| P0 | Exact production alias and unauthenticated domain content, logo bytes and all public routes agree after deployment | Unverified |
+| P0 | Enforce quality gate and required independent acceptance before a main merge can trigger production promotion | Governance/infrastructure action required; earlier merge occurred with failed CI |
+| P1 | 320/390/768/1024/1280/1920px visual QA, keyboard and focus, readable navigation, contrast and conceptual image disclosure | Browser acceptance pending |
+| P1 | Corporate leadership profile, research/manufacturing/engineering evidence, approved technology-rights descriptions, no unsupported institutional affiliation/endorsement | Content-owner/legal evidence required |
+| P1 | Licensed graphics assets and fonts, accurate imagery, approved performance budgets and reduced-motion behavior | Evidence pending |
+| P1 | Corporate inquiry delivery and email/CRM acceptance, protected private operations | Remains fail-closed |
+| P2 | Continuous GFX evolution through existing CRC governance, authenticated execution and independent evidence | Runtime integration unverified |
+
+No second readiness schedule, unverified NASA claim, service activation, automatic promotion authorization, or assertion of independent acceptance is introduced. A push-time live probe may fail during rollout; this is not a release pass. Recheck after deployment and retain the independent acceptance requirement.

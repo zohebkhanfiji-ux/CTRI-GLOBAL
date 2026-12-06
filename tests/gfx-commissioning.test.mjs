@@ -36,3 +36,27 @@ test('public website changes cannot activate commercial, data or release gates',
   assert.match(read('app/api/inquiry/route.js'),/CRC_INTAKE_NOT_AUTHORIZED/);
   assert.match(read('.github/workflows/crc-15-minute-readiness.yml'),/Master logo exact source bytes/);
 });
+
+test('source-manual vector fingerprints are independently pinned and do not permit checksum substitution',()=>{
+  const svg=read('public/brand/centauri-primary.svg');
+  const paths=svg.match(/<path transform="[^"]+" d="[^"]+" fill="[^"]+"\/>/g);
+  assert.deepEqual(paths.map(path=>createHash('sha256').update(path).digest('hex')), [
+    '8cc4d01d677976bcaa8d60745495f1b16bde3cb8740ede401786640d604b49ac',
+    'ace494f0961141106ac6597a277a6a0d4904b7e91cf771c1bf2f4dedba371637',
+    '4f99584d8a7f98de4961dcbe6510f562094a0e769c6cf0750f6fb60e88eda3d2',
+    'df888309f64f2d1a660b5fc39e51b67e2fafbc3266ecab0a25ad257b0ad3632f',
+    'e7a73407e10b3cb0942c2fff403dcea86781e7ec7fd391ab9bd3167a7c2a280c',
+    '69ffd5e9b9ab9c3403f38eddf183cccc14ca22c6fe1b449ecb34e4a9767a8d4a',
+    'c81a0adee8b948e5ba7efa29ec319e90243a4476ce6c243e8dd7fe37ba0c6409',
+    '6fa9237d2c8fe0df78fc505b6445f0fb945a6922d0e5a62bf21faf19bb8fe779',
+    'caa27a804e10ee006361df5cf79bb154edc28b3588522f9bcf1edcb4cbe28a21',
+  ]);
+  assert.equal(corporateGfx.masterLogoSha256,'7d83fab386a97470dd78afe31c3371245e909ec9ed2d7b07d8bc4aba9df9c00d');
+});
+test('navigation targets the public directory and controlled inquiry pathway',()=>{
+  const header=read('components/site-header.js');
+  assert.match(header,/group.label === 'Divisions' \? '\/divisions'/);
+  assert.match(header,/group.label === 'Connect' \? '\/contact'/);
+  assert.match(header,/href=\{topHref\(group\)\}/);
+  assert.match(read('app/page.js'),/Research &amp; development/);
+});

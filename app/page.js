@@ -17,16 +17,13 @@ export default function Home() {
   return <main id="main">
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-image" aria-hidden="true" />
-      <div className="hero-orbit orbit-one" aria-hidden="true" />
-      <div className="hero-orbit orbit-two" aria-hidden="true" />
-      <div className="hero-coordinate" aria-hidden="true"><span>EARTH / ENERGY</span><span>CONNECTED SYSTEMS</span></div>
       <div className="hero-content shell">
         <p className="eyebrow light">{corporateIdentity.enterpriseBrand.toUpperCase()} / {corporateIdentity.name.toUpperCase()}</p>
         <h1 id="hero-title">From Earth<br /><em>to the stars.</em></h1>
         <p className="hero-lead">A connected enterprise advancing intelligence, research, manufacturing, global infrastructure and human-centered technology under Centauri Renewables Corporation.</p>
-        <div className="hero-actions"><Link className="button button-primary" href="/divisions">Explore our divisions <span aria-hidden="true">↗</span></Link><Link className="text-link light-link" href="/explore/company">Our company <span aria-hidden="true">↗</span></Link></div>
+        <div className="hero-actions"><Link className="button button-primary" href="/divisions">Explore our divisions <span aria-hidden="true">↗</span></Link><Link className="text-link light-link" href="/explore/centauri-labs">Research &amp; development <span aria-hidden="true">↗</span></Link><Link className="text-link light-link" href="/explore/company">Our company <span aria-hidden="true">↗</span></Link></div>
       </div>
-      <div className="hero-bottom shell"><span>01 / 04 — THE CONNECTED VIEW</span><span>SCROLL TO EXPLORE ↓</span><MotionToggle /></div>
+      <div className="hero-bottom shell"><span>RESEARCH · ENGINEERING · MANUFACTURING</span><MotionToggle /></div>
       <p className="hero-visual-note">Conceptual visualization · not a project photograph</p>
     </section>
 
