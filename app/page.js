@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import MotionToggle from '../components/motion-toggle';
 import SystemExplorer from '../components/system-explorer';
+import EarthStarsJourney from '../components/earth-stars-journey';
 import { groups, pages } from './site-data';
 import { corporateIdentity, manufacturingLines, productReleaseNotice } from '../lib/corporate-identity.mjs';
 import { publicEnterprisePortfolio } from '../lib/public-enterprise-portfolio.mjs';
@@ -21,7 +22,7 @@ export default function Home() {
       <div className="hero-coordinate" aria-hidden="true"><span>EARTH / ENERGY</span><span>CONNECTED SYSTEMS</span></div>
       <div className="hero-content shell">
         <p className="eyebrow light">{corporateIdentity.enterpriseBrand.toUpperCase()} / {corporateIdentity.name.toUpperCase()}</p>
-        <h1 id="hero-title">A new perspective<br /><em>on what comes next.</em></h1>
+        <h1 id="hero-title">From Earth<br /><em>to the stars.</em></h1>
         <p className="hero-lead">A connected enterprise advancing intelligence, research, manufacturing, global infrastructure and human-centered technology under Centauri Renewables Corporation.</p>
         <div className="hero-actions"><Link className="button button-primary" href="/divisions">Explore our divisions <span aria-hidden="true">↗</span></Link><Link className="text-link light-link" href="/explore/company">Our company <span aria-hidden="true">↗</span></Link></div>
       </div>
@@ -34,6 +35,7 @@ export default function Home() {
       <div className="statement-grid"><h2 id="statement-title">Progress is a <em>system.</em></h2><div><p className="large-copy">Centauri Renewables Corporation governs the group. Centauri Labs leads research and development across all operations.</p><p className="muted-copy">Energy America is the manufacturing business. EA-VOLT manages energy and infrastructure operations, while AD ASTRA provides the advanced-intelligence customer-experience platform. Mutual Moon serves social and community technology, Centauri Bio Science focuses on bioscience, and CTRI Global coordinates infrastructure and corporate development. Emerging CRC Escrow and CRC Gaming services remain subject to approval.</p><Link className="text-link" href="/explore/company">Discover our company <span aria-hidden="true">↗</span></Link></div></div>
     </section>
 
+    <EarthStarsJourney />
     <section className="manufacturing-scope section-pad shell" aria-labelledby="manufacturing-title">
       <p className="eyebrow">ENERGY AMERICA / MANUFACTURING</p>
       <h2 id="manufacturing-title">From cells to modules.<br /><em>From energy to storage.</em></h2>

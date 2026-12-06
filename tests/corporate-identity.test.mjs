@@ -35,7 +35,8 @@ test('rendered copy and metadata preserve the legal company identity and allow C
     assert.doesNotMatch(text(p), /Centauri Renewable Corporation(?!s)/, p);
   }
   assert.match(text('app/layout.js'), /siteName: corporateIdentity.name/);
-  assert.match(text('components/site-header.js'), /RENEWABLES CORPORATION/);
+  assert.match(text('components/site-header.js'), /CorporateMasterLogo/);
+  assert.match(text('components/site-header.js'), /corporateIdentity.name/);
 });
 test('indexing and private-editorial approval gates remain unchanged', () => {
   assert.match(text('app/layout.js'), /index: false, follow: false/);

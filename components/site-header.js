@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { groups, pages } from '../app/site-data';
 import { corporateIdentity } from '../lib/corporate-identity.mjs';
+import CorporateMasterLogo from './corporate-master-logo';
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -20,7 +21,7 @@ export default function SiteHeader() {
     return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('pointerdown', onPointer); };
   }, []);
   return <header ref={headerRef} className="site-header"><div className="header-inner shell">
-    <Link className="wordmark corporate-wordmark" href="/" aria-label={corporateIdentity.name + ' home'}><span><strong>CENTAURI</strong><small>RENEWABLES CORPORATION</small></span></Link>
+    <Link className="wordmark corporate-wordmark" href="/" aria-label={corporateIdentity.name + ' home'}><CorporateMasterLogo /></Link>
     <button ref={menuButtonRef} className="mobile-menu-button" type="button" aria-expanded={open} aria-controls="primary-nav" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'} <span aria-hidden="true">{open ? '×' : '☰'}</span></button>
     <nav id="primary-nav" className={'primary-nav ' + (open ? 'is-open' : '')} aria-label="Primary navigation">
       {groups.map(group => <div className="nav-group" key={group.label}>

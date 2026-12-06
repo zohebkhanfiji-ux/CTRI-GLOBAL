@@ -26,6 +26,8 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
+          import base64
+          import hashlib
           import concurrent.futures as cf
           import datetime as dt
           import html.parser
@@ -91,7 +93,7 @@ jobs:
                   if not approved and not noindex: failures.append('release indexing hold')
                   if approved and ('noindex' in page.robots.lower() or 'noindex' in headers.get('X-Robots-Tag','').lower()): failures.append('indexing remains blocked')
                   if path == '/divisions':
-                      missing = set(divisions.values()) - set(page.headings)
+                      missing = (set(divisions.values()) | {'CRC-COMMAND','EA Solar','Finance','Legal'}) - set(page.headings)
                       if missing: failures.append('missing divisions: '+', '.join(sorted(missing)))
                   return (path,'FAIL' if failures else 'PASS', '; '.join(failures) if failures else 'HTTPS / identity / release controls')
               except Exception as exc: return (path,'FAIL',type(exc).__name__)
@@ -136,6 +138,16 @@ jobs:
               add('CRC-WEB-001 PR #10','PASS' if pr.get('merged') else 'REVIEW','Merged' if pr.get('merged') else 'Not merged')
               head = api('/commits/main')['sha']
               add('Default branch source','INFO',head)
+              try:
+                  source = api('/contents/public/brand/centauri-primary.svg?ref='+head)
+                  expected_logo = base64.b64decode(source['content'])
+                  status, final, headers, body = probe(SITE+'/brand/centauri-primary.svg')
+                  valid = status == 200 and urllib.parse.urlparse(final).hostname == 'www.ctricorp.com' and hashlib.sha256(body).digest() == hashlib.sha256(expected_logo).digest()
+                  add('Master logo exact source bytes','PASS' if valid else 'FAIL','Production SVG SHA-256 must match exact default-branch source')
+                  status, _, _, body = probe(SITE+'/')
+                  valid = status == 200 and b'/brand/centauri-primary.svg' in body and b'CRC-GFX-2026-12-06-R1' in body
+                  add('Corporate GFX release marker','PASS' if valid else 'FAIL','Homepage master-logo and GFX revision are deployed')
+              except Exception as exc: add('Corporate GFX evidence','FAIL',type(exc).__name__)
               runs = api('/actions/workflows/quality-gate.yml/runs?branch=main&per_page=10').get('workflow_runs',[])
               matched = next((run for run in runs if run.get('head_sha')==head),None)
               if matched:

@@ -25,7 +25,12 @@ try {
     assert.ok(html.includes(corporateIdentity.name), path + ' company identity');
     assert.doesNotMatch(html, /Centauri Renewable Corporation(?!s)/, path);
     assert.ok(html.includes('https://www.ctricorp.com'), path + ' canonical site');
-    if (path === '/') assert.ok(html.includes('<title>' + corporateIdentity.name + '</title>'));
+    if (path === '/') {
+      assert.ok(html.includes('<title>' + corporateIdentity.name + '</title>'));
+      assert.match(html,/CRC-GFX-2026-12-06-R1/);
+      assert.match(html,/\/brand\/centauri-primary\.svg/);
+      assert.match(html,/From Earth to the stars/);
+    }
     if (path === '/explore/energy-america') assert.match(html, /CRM/);
     if (path === '/explore/ad-astra') assert.match(html, /intelligence/i);
     if (path === '/explore/mutual-moon') assert.match(html, /privacy/i);
@@ -42,6 +47,12 @@ try {
   assert.match(divisionsHtml, /Centauri Renewables Corporation/);
   assert.match(divisionsHtml, /Mutual Moon/);
   assert.match(divisionsHtml, /not yet active/i);
+  for (const name of ['CRC-COMMAND','EA Solar','Finance','Legal']) assert.ok(divisionsHtml.includes(name),name);
+  const logo = await fetch(base + '/brand/centauri-primary.svg');
+  assert.equal(logo.status,200);
+  assert.match(logo.headers.get('content-type') || '', /image\/svg\+xml/);
+  const { createHash } = await import('node:crypto');
+  assert.equal(createHash('sha256').update(Buffer.from(await logo.arrayBuffer())).digest('hex'),'7d83fab386a97470dd78afe31c3371245e909ec9ed2d7b07d8bc4aba9df9c00d');
   for (const path of ['/solutions','/contact']) {
     const response = await fetch(base + path,{signal:AbortSignal.timeout(10000)});
     assert.equal(response.status,200,path);
