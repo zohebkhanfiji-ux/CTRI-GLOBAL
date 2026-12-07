@@ -134,9 +134,9 @@ jobs:
               if status!=200: raise RuntimeError('GitHub HTTP '+str(status))
               return json.loads(body)
           try:
-              pr = api('/pulls/10')
-              add('CRC-WEB-001 PR #10','PASS' if pr.get('merged') else 'REVIEW','Merged' if pr.get('merged') else 'Not merged')
-              head = api('/commits/main')['sha']
+              branch = api('/branches/main')
+              head = branch['commit']['sha']
+              add('Corporate main protection','PASS' if branch.get('protected') else 'REVIEW','Provider reports protected main' if branch.get('protected') else 'Main is not protected; production commissioning blocked')
               add('Default branch source','INFO',head)
               try:
                   source = api('/contents/public/brand/centauri-primary.svg?ref='+head)
@@ -149,7 +149,7 @@ jobs:
                   revision = re.search(r"revision: '([A-Za-z0-9-]+)'", source_text)
                   if not revision: raise ValueError('GFX revision missing')
                   status, _, _, body = probe(SITE+'/')
-                  valid = status == 200 and b'/brand/centauri-primary.svg' in body and revision.group(1).encode('ascii') in body
+                  valid = status == 200 and b'/brand/centauri-primary.svg' in body and revision.group(1).encode('ascii') in body and b'data-crc-gfx-experience="earth-stars-r3"' in body
                   add('Corporate GFX release marker','PASS' if valid else 'FAIL','Homepage master-logo and GFX revision are deployed')
               except Exception as exc: add('Corporate GFX evidence','FAIL',type(exc).__name__)
               runs = api('/actions/workflows/quality-gate.yml/runs?branch=main&per_page=10').get('workflow_runs',[])
