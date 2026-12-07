@@ -31,6 +31,9 @@ try {
       assert.ok(html.includes(corporateGfx.revision),'exact GFX revision');
       assert.match(html,/\/brand\/centauri-primary\.svg/);
       assert.match(html,/From Earth to the stars/);
+      assert.match(html,/data-crc-gfx-experience="earth-stars-r3"/);
+      assert.match(html,/Choose your perspective/i);
+      assert.match(html,/Explore all five chapters directly/);
       assert.match(html,/Research (?:&amp;|&) development/);
     }
     if (path === '/explore/energy-america') assert.match(html, /CRM/);

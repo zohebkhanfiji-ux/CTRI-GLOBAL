@@ -99,3 +99,33 @@ h1 em,h2 em {font-family:inherit;font-style:normal;font-weight:inherit}
   .hero-bottom {background:#07172b;padding:6px 8px;left:24px;right:24px;bottom:12px}
   .hero-actions .text-link {max-width:100%;white-space:normal}
 }
+
+/* R3: local, user-controlled graphic experience. No autoplay, WebGL requirement or network API. */
+.crc-gfx-experience{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);background:#07172b;color:#fff;overflow:hidden;border:1px solid #1b3663;margin-top:40px}
+.crc-gfx-scene{position:relative;min-width:0;isolation:isolate;min-height:460px;background:#07172b;overflow:hidden}
+.crc-gfx-scene-image{object-fit:cover;object-position:center;z-index:-3}
+.crc-gfx-scene-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(7,23,43,.85),rgba(7,23,43,.24) 32%,rgba(7,23,43,.25) 55%,rgba(7,23,43,.94)),linear-gradient(90deg,rgba(7,23,43,.35),transparent)}
+.crc-gfx-orbit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 0 10px #07172b)}
+.crc-gfx-scene-meta{position:absolute;top:22px;left:22px;right:22px;display:flex;justify-content:space-between;gap:12px;font-size:11px;font-weight:700;letter-spacing:.08em}
+.crc-gfx-scene-label{position:absolute;left:22px;right:22px;bottom:54px;font-size:clamp(24px,4vw,52px);line-height:1.08;font-weight:700;overflow-wrap:anywhere}
+.crc-gfx-disclosure{position:absolute;left:22px;right:22px;bottom:16px;margin:0;font-size:12px;line-height:1.4;color:#e0e8f2}
+.crc-gfx-console{padding:clamp(18px,3vw,40px);min-width:0;display:flex;flex-direction:column;background:#0d2541}
+.crc-gfx-kicker{font-size:11px;letter-spacing:.13em;color:#f6c376;font-weight:700}
+.crc-gfx-controls{display:grid;gap:6px}
+.crc-gfx-controls button{display:grid;grid-template-columns:24px minmax(0,1fr) 16px;align-items:center;gap:10px;text-align:left;min-height:48px;padding:10px 12px;background:#142f50;border:1px solid #667d98;color:#fff;cursor:pointer;overflow-wrap:anywhere}
+.crc-gfx-controls button[aria-pressed=true]{background:#fff;color:#1b3663;border-color:#f79421;box-shadow:inset 4px 0 #f79421;font-weight:700}
+.crc-gfx-controls button:focus-visible,.crc-gfx-explore:focus-visible{outline:3px solid #f6c376;outline-offset:3px}
+.crc-gfx-stage-detail{margin-top:auto;padding-top:24px;min-height:160px}
+.crc-gfx-stage-detail h3{font-size:clamp(24px,3vw,38px);color:#fff;line-height:1.12;margin:0 0 10px}
+.crc-gfx-stage-detail p{color:#e0e8f2;line-height:1.5;margin:0 0 14px}
+.crc-gfx-explore{display:inline-flex;gap:12px;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:5px;color:#f6c376;font-weight:700}
+.crc-gfx-directory-label{margin:28px 0 0;font-size:13px;font-weight:700;color:#1b3663}
+.crc-gfx-directory-label+.crc-journey-grid{margin-top:14px}
+@media(max-width:720px){
+  .crc-gfx-experience{grid-template-columns:1fr}
+  .crc-gfx-scene{min-height:clamp(290px,70vw,420px)}
+  .crc-gfx-scene-meta{top:14px;left:14px;right:14px;font-size:10px}
+  .crc-gfx-scene-label{left:14px;right:14px;bottom:64px}
+  .crc-gfx-disclosure{left:14px;right:14px;bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){.crc-gfx-experience *{animation:none!important;transition:none!important}}

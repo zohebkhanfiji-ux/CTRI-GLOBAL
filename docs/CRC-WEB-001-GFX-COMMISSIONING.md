@@ -42,3 +42,9 @@ R2 candidate: restore source coordinates; pin nine path fingerprints; add direct
 | P2 | Continuous GFX evolution through existing CRC governance, authenticated execution and independent evidence | Runtime integration unverified |
 
 No second readiness schedule, unverified NASA claim, service activation, automatic promotion authorization, or assertion of independent acceptance is introduced. A push-time live probe may fail during rollout; this is not a release pass. Recheck after deployment and retain the independent acceptance requirement.
+
+## R3 interactive public GFX experience (review candidate)
+
+Upgrade CRC-WEB-001/GFX-04 using existing editorial images and a locally generated two-dimensional orbital graphic. Five user-selected Earth-to-stars perspectives bind graphic state, copy and public route. Native buttons, explicit selected state, live announcement, responsive layout, direct links and reduced-motion rules are implemented. No autoplay, GPU runtime, external AI service or new asset license is introduced. This is a 2D interactive visualization, not evidence of real-time 3D, 4D, photorealistic neural graphics or licensed institutional imagery.
+
+Acceptance: run the existing quality gate, then verify all five scene transitions and destinations, keyboard and focus, screen-reader announcements, 320/390/768/1024/1280/1920px layout, reduced motion, contrast and actual LCP/CLS/INP on exact deployment; confirm conceptual image rights, corporate brand rights and independent acceptance. Verify main protection and correct-project deployment binding before any merge that could deploy. Preserve the active R2 public build, rollback and noindex/intake/CRM restrictions until applicable authorization. No production acceptance is inferred from this source assignment.
