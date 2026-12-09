@@ -29,6 +29,9 @@ try {
     if (path === '/') {
       assert.ok(html.includes('<title>' + corporateIdentity.name + '</title>'));
       assert.ok(html.includes(corporateGfx.revision),'exact GFX revision');
+      const candidateSha = process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA || '';
+      const expectedSource = /^[a-f0-9]{40}$/.test(candidateSha) ? candidateSha : 'unverified';
+      assert.ok(html.includes('data-crc-source-sha="' + expectedSource + '"'),'source marker agrees with build environment');
       assert.match(html,/\/brand\/centauri-primary\.svg/);
       assert.match(html,/From Earth to the stars/);
       assert.match(html,/data-crc-gfx-experience="earth-stars-r3"/);
