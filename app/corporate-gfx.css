@@ -129,3 +129,14 @@ h1 em,h2 em {font-family:inherit;font-style:normal;font-weight:inherit}
   .crc-gfx-disclosure{left:14px;right:14px;bottom:12px}
 }
 @media(prefers-reduced-motion:reduce){.crc-gfx-experience *{animation:none!important;transition:none!important}}
+
+/* R4 candidate: real-time GPU concept imagery, static-first and opt-in motion. */
+.crc-cinematic-hero{overflow:hidden;background-color:#07172b;isolation:isolate}
+.crc-cinematic-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;pointer-events:none}
+.crc-cinematic-canvas[data-render-state="webgl"]{opacity:1}
+.crc-gfx-scene .crc-cinematic-canvas{z-index:-2;pointer-events:auto}
+.crc-gfx-scene-shade{z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(7,23,43,.62),transparent 30%,transparent 60%,rgba(7,23,43,.92))}
+.crc-cinematic-play{align-self:flex-start;min-height:44px;padding:9px 16px;margin:0 0 14px;color:#fff;background:#142f50;border:1px solid #a7c7e8;cursor:pointer;font-weight:700}
+.crc-cinematic-play:focus-visible{outline:3px solid #f6c376;outline-offset:3px}
+.crc-cinematic-hero .crc-cinematic-canvas{z-index:0}
+@media(prefers-reduced-motion:reduce){.crc-cinematic-canvas{pointer-events:none}}

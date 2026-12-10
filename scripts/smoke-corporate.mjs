@@ -34,7 +34,7 @@ try {
       assert.ok(html.includes('data-crc-source-sha="' + expectedSource + '"'),'source marker agrees with build environment');
       assert.match(html,/\/brand\/centauri-primary\.svg/);
       assert.match(html,/From Earth to the stars/);
-      assert.match(html,/data-crc-gfx-experience="earth-stars-r3"/);
+      assert.match(html,/data-crc-gfx-experience="earth-stars-r4-candidate"/);
       assert.match(html,/Choose your perspective/i);
       assert.match(html,/Explore all five chapters directly/);
       assert.match(html,/Research (?:&amp;|&) development/);
