@@ -5,8 +5,8 @@ import { journeyStages } from '../lib/earth-stars-experience.mjs';
 import { pages } from '../app/site-data.js';
 import { corporateGfx } from '../lib/corporate-gfx-contract.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
-test('R3 experience binds five unique conceptual scenes to existing public routes and local assets',()=>{
-  assert.equal(corporateGfx.revision,'CRC-GFX-2026-12-06-R3');
+test('R4 candidate experience binds five unique conceptual scenes to existing public routes and local assets',()=>{
+  assert.equal(corporateGfx.revision,'CRC-GFX-2026-12-09-R4-CANDIDATE');
   assert.deepEqual(journeyStages.map(x=>x.id),['earth','humanity','civilization','worlds','stars']);
   for(const stage of journeyStages){
     assert.ok(Object.hasOwn(pages,stage.href.replace('/explore/','')));
@@ -27,4 +27,12 @@ test('experience uses explicit user activation, accessible names and direct rout
   assert.match(css,/\.crc-gfx-controls button:focus-visible/);
   assert.match(css,/prefers-reduced-motion:reduce\)\{\.crc-gfx-experience/);
   assert.match(css,/\.crc-gfx-experience\{grid-template-columns:1fr\}/);
+});
+
+test('R4 native 3D candidate preserves fallback and explicit motion boundaries',()=>{
+ const scene=read('components/cinematic-scene.js');
+ for(const token of ["getContext('webgl'","hitSphere","gl.drawArrays","IntersectionObserver","prefers-reduced-motion","visibilitychange","webglcontextlost","cancelAnimationFrame","750000","motion-paused","data-render-state"])assert.ok(scene.includes(token),token);
+ assert.doesNotMatch(scene,/fetch\(|https?:\/\//);
+ const journey=read('components/earth-stars-journey.js');assert.match(journey,/earth-stars-r4-candidate/);assert.match(journey,/Play 3D motion/);assert.doesNotMatch(journey,/OrbitScene/);
+ assert.match(read('app/page.js'),/CinematicScene/);
 });

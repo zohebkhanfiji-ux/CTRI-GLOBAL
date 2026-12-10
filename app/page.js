@@ -3,6 +3,7 @@ import Image from 'next/image';
 import MotionToggle from '../components/motion-toggle';
 import SystemExplorer from '../components/system-explorer';
 import EarthStarsJourney from '../components/earth-stars-journey';
+import CinematicScene from '../components/cinematic-scene';
 import { groups, pages } from './site-data';
 import { corporateIdentity, manufacturingLines, productReleaseNotice } from '../lib/corporate-identity.mjs';
 import { publicEnterprisePortfolio } from '../lib/public-enterprise-portfolio.mjs';
@@ -16,7 +17,7 @@ const chapters = [
 export default function Home() {
   return <main id="main">
     <section className="hero" aria-labelledby="hero-title">
-      <div className="hero-image" aria-hidden="true" />
+      <div className="hero-image crc-cinematic-hero" aria-hidden="true"><CinematicScene stage={0}/></div>
       <div className="hero-content shell">
         <p className="eyebrow light">{corporateIdentity.enterpriseBrand.toUpperCase()} / {corporateIdentity.name.toUpperCase()}</p>
         <h1 id="hero-title">From Earth<br /><em>to the stars.</em></h1>
