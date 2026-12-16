@@ -60,3 +60,14 @@ test('navigation targets the public directory and controlled inquiry pathway',()
   assert.match(header,/href=\{topHref\(group\)\}/);
   assert.match(read('app/page.js'),/Research &amp; development/);
 });
+
+// CRC-WEB-001: do not confuse a passing marker probe with accepted visuals.
+test('readiness fails rejected R3 and requires current source identity and branch protection',()=>{
+  const workflow=read('.github/workflows/crc-15-minute-readiness.yml');
+  assert.ok(workflow.includes("add('Public source marker parity','PASS' if exact_source else 'FAIL'"));
+  assert.ok(workflow.includes("add('DJI-GTX rejected revision exclusion','FAIL' if rejected else 'REVIEW'"));
+  assert.ok(workflow.includes("add('Corporate main protection','PASS' if branch.get('protected') else 'FAIL'"));
+  assert.ok(workflow.includes("revision.group(1) == 'CRC-GFX-2026-12-06-R3'"));
+  assert.ok(read('app/layout.js').includes('data-crc-source-sha={sourceSha}'));
+  assert.ok(read('scripts/smoke-corporate.mjs').includes('source marker agrees with build environment'));
+});
