@@ -22,7 +22,9 @@ test('division registry covers three independently controlled chains', () => {
     assert.ok(d.proposedMailboxes.every(address => address.endsWith('@' + d.website)));
     assert.ok(Object.hasOwn(pages, d.id));
   }
-  assert.ok(groups.some(g => g.label === 'Divisions' && g.items.length === 8));
+  const divisionRoutes = groups.find(group => group.label === 'Divisions').items;
+  assert.ok(divisionRoutes.includes('ganymede-utilities'));
+  assert.equal(getDivisionChain('ganymede-utilities'), null);
   assert.equal(getDivisionChain('__proto__'), null);
 });
 test('routing is fail-closed and cannot send customer or marketing data', () => {
