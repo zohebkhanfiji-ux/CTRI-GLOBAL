@@ -6,11 +6,16 @@ import { corporateIdentity } from '../lib/corporate-identity.mjs';
 import { pages,groups } from '../app/site-data.js';
 import { getPreviewSitemap,getIndexingReadiness } from '../lib/seo-contracts.mjs';
 import { corporateGateway,assessInquiry } from '../lib/corporate-operations.mjs';
-test('all nine public operating divisions have unique navigable pages',()=>{
-  assert.deepEqual(publicEnterprisePortfolio.map(x=>x.id),['ctri-global','ad-astra','energy-america','ea-volt','centauri-labs','centauri-bio-science','mutual-moon','crc-escrow','crc-gaming']);
+test('all ten public operating divisions have unique navigable pages',()=>{
+  assert.deepEqual(publicEnterprisePortfolio.map(x=>x.id),['ctri-global','ad-astra','energy-america','ea-volt','ganymede-utilities','centauri-labs','centauri-bio-science','mutual-moon','crc-escrow','crc-gaming']);
   const routes=groups.flatMap(g=>g.items);
   for(const unit of publicEnterprisePortfolio){assert.ok(Object.hasOwn(pages,unit.id));assert.ok(routes.includes(unit.id));}
   assert.equal(new Set(routes).size,routes.length);
+  const ganymede = publicEnterprisePortfolio.find(unit => unit.id === 'ganymede-utilities');
+  assert.equal(ganymede.website, 'ganymede.gs');
+  assert.equal(ganymede.pipeline, null);
+  assert.match(pages['ganymede-utilities'].body, /engineering, procurement and construction division of Centauri Renewables Corporation/);
+  assert.ok(getPreviewSitemap().some(route => new URL(route.url).pathname === '/explore/ganymede-utilities'));
 });
 test('canonical host and all sitemap URLs align while activation holds remain closed',()=>{
   assert.equal(corporateIdentity.siteUrl,'https://www.ctricorp.com');
