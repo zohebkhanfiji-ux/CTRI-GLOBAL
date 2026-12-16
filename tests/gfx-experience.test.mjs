@@ -21,7 +21,7 @@ test('experience uses explicit user activation, accessible names and direct rout
   assert.match(component,/aria-live="polite"/);
   assert.match(component,/onClick=\{\(\)=>setSelected\(i\)\}/);
   assert.match(component,/Explore all five chapters directly/);
-  assert.match(component,/Conceptual visualization/);
+  assert.match(component,/Conceptual (?:procedural 3D )?visualization/);
   assert.doesNotMatch(component,/setInterval|requestAnimationFrame|fetch\(|https?:\/\//);
   const css=read('app/corporate-gfx.css');
   assert.match(css,/\.crc-gfx-controls button:focus-visible/);

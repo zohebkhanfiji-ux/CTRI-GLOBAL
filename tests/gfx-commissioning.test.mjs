@@ -21,9 +21,9 @@ test('corporate palette and all registered presentation units are source-bound',
   const css=read('app/corporate-gfx.css');
   for(const color of Object.values(corporateGfx.palette))assert.ok(css.toUpperCase().includes(color.toUpperCase()),color);
   assert.match(css,/prefers-reduced-motion/);
-  assert.equal(publicEnterprisePortfolio.length,9);
-  assert.equal(enterprisePublicCoverage.length,13);
-  assert.equal(new Set(enterprisePublicCoverage.map(x=>x.id)).size,13);
+  assert.equal(publicEnterprisePortfolio.length,10);
+  assert.equal(enterprisePublicCoverage.length,14);
+  assert.equal(new Set(enterprisePublicCoverage.map(x=>x.id)).size,14);
   assert.deepEqual(sharedEnterpriseCoverage.map(x=>x.id),['crc-command','ea-solar','finance','legal']);
   assert.equal(sharedEnterpriseCoverage.filter(x=>x.href).length,1);
   assert.match(read('app/page.js'),/EarthStarsJourney/);

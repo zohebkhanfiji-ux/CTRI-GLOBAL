@@ -23,9 +23,9 @@ test('all three requested manufacturing areas and release qualifications are pre
   assert.match(productReleaseNotice, /does not imply NASA endorsement/);
   assert.match(productReleaseNotice, /product-specific technical and contractual evidence/);
 });
-test('all existing routes plus manufacturing and Labs are uniquely linked', () => {
+test('all routes, including manufacturing, Labs and Ganymede, are uniquely linked', () => {
   const routes = groups.flatMap(g => g.items);
-  assert.equal(Object.keys(pages).length, 32);
+  assert.equal(Object.keys(pages).length, 33);
   assert.equal(new Set(routes).size, routes.length);
   assert.deepEqual([...routes].sort(), Object.keys(pages).sort());
   for (const item of Object.values(pages)) assert.equal(item.points.length, 3);
